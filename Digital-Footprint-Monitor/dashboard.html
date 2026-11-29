@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Privacy Dashboard - Digital Footprint Monitor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🔐 Digital Footprint Monitor</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="scanner.html">Privacy Scanner</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+
+<main class="dashboard">
+
+    <section class="scanner-header">
+        <p class="tag">PRIVACY OVERVIEW</p>
+
+        <h1>Privacy Dashboard</h1>
+
+        <p>
+            View your latest privacy analysis and understand
+            what information may be exposed.
+        </p>
+    </section>
+
+
+    <!-- Score Card -->
+
+    <section class="dashboard-card">
+
+        <h2>📊 Your Privacy Risk</h2>
+
+        <div class="dashboard-score">
+            <strong id="dashboardScore">0/100</strong>
+            <span id="riskLevel">No Scan Yet</span>
+        </div>
+
+        <p id="scoreMessage">
+            Run a privacy scan to see your risk score.
+        </p>
+
+    </section>
+
+
+    <!-- Detected Information -->
+
+    <section class="dashboard-card">
+
+        <h2>🔍 Detected Information</h2>
+
+        <ul id="dashboardDetected">
+            <li>No information detected yet.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Suggestions -->
+
+    <section class="dashboard-card">
+
+        <h2>💡 Privacy Suggestions</h2>
+
+        <ul id="dashboardSuggestions">
+            <li>Run a scan to get privacy suggestions.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Profile Picture Privacy -->
+
+<section class="dashboard-card">
+
+    <h2>🖼️ Profile Picture Privacy</h2>
+
+    <div id="profileStatus">
+        <p>Profile picture has not been checked yet.</p>
+    </div>
+
+    <a href="scanner.html" class="button">
+        Check Profile Picture →
+    </a>
+
+</section>
+    <!-- Quick Protection -->
+
+    <section class="dashboard-card">
+
+        <h2>🛡️ Quick Protection Tips</h2>
+
+        <div class="tips">
+
+            <div class="tip">
+                📧
+                <h3>Protect Email</h3>
+                <p>Avoid posting personal email publicly.</p>
+            </div>
+
+            <div class="tip">
+                📱
+                <h3>Protect Phone</h3>
+                <p>Do not share your phone number publicly.</p>
+            </div>
+
+            <div class="tip">
+                🔑
+                <h3>Protect Passwords</h3>
+                <p>Never share passwords, OTPs or PINs.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="dashboard-buttons">
+
+        <a href="scanner.html" class="button">
+            🔍 Scan Again
+        </a>
+
+        <button class="button" onclick="clearData()">
+            🗑️ Clear Data
+        </button>
+
+    </div>
+
+</main>
+
+
+<footer>
+    <p>Digital Footprint Monitor © 2026</p>
+</footer>
+
+
+<script>
+
+function loadDashboard() {
+
+    const score =
+        localStorage.getItem("privacyScore");
+
+    const detected =
+        JSON.parse(localStorage.getItem("detectedInfo") || "[]");
+
+    const suggestions =
+        JSON.parse(localStorage.getItem("privacySuggestions") || "[]");
+
+
+    if (score !== null) {
+
+        document.getElementById("dashboardScore").textContent =
+            score + "/100";
+
+        let level = "";
+
+        if (score < 30) {
+            level = "Low Risk";
+        }
+        else if (score < 70) {
+            level = "Medium Risk";
+        }
+        else {
+            level = "High Risk";
+        }
+
+        document.getElementById("riskLevel").textContent =
+            level;
+
+        document.getElementById("scoreMessage").textContent =
+            "Your latest privacy scan has been loaded.";
+
+    }
+
+
+    const detectedList =
+        document.getElementById("dashboardDetected");
+
+    detectedList.innerHTML = "";
+
+    if (detected.length === 0) {
+
+        detectedList.innerHTML =
+            "<li>No information detected yet.</li>";
+
+    } else {
+
+        detected.forEach(function(item) {
+
+            const li = document.createElement("li");
+
+            li.textContent = item;
+
+            detectedList.appendChild(li);
+
+        });
+
+    }
+
+
+    const suggestionList =
+        document.getElementById("dashboardSuggestions");
+
+    suggestionList.innerHTML = "";
+
+    if (suggestions.length === 0) {
+
+        suggestionList.innerHTML =
+            "<li>Run a scan to get suggestions.</li>";
+
+    } else {
+
+        suggestions.forEach(function(item) {
+
+            const li = document.createElement("li");
+
+            li.textContent = item;
+
+            suggestionList.appendChild(li);
+
+        });
+
+    }
+
+}
+
+
+function clearData() {
+
+    localStorage.removeItem("privacyScore");
+    localStorage.removeItem("detectedInfo");
+    localStorage.removeItem("privacySuggestions");
+
+    alert("Privacy data cleared.");
+
+    location.reload();
+
+}
+
+
+const profileStatus =
+    document.getElementById("profileStatus");
+
+const profileChecked =
+    localStorage.getItem("profilePictureChecked");
+
+if (profileChecked === "true") {
+
+    profileStatus.innerHTML = `
+        <p>✅ Profile picture checked.</p>
+        <p><strong>Potential Risk: Medium</strong></p>
+        <p>Review the image background and avoid visible personal information.</p>
+    `;
+
+}
+window.addEventListener("load", loadDashboard);
+
+let hindiMode = false;
+
+function toggleLanguage() {
+
+    hindiMode = !hindiMode;
+
+    const button = document.querySelector(".language-btn");
+
+    if (hindiMode) {
+
+        button.textContent = "English";
+
+        document.querySelector(".scanner-header h1").textContent =
+            "प्राइवेसी डैशबोर्ड";
+
+        document.querySelector(".scanner-header p:last-child").textContent =
+            "अपनी प्राइवेसी रिस्क रिपोर्ट और सुरक्षा जानकारी देखें।";
+
+    } else {
+
+        button.textContent = "हिंदी";
+
+        document.querySelector(".scanner-header h1").textContent =
+            "Privacy Dashboard";
+
+        document.querySelector(".scanner-header p:last-child").textContent =
+            "View your latest privacy analysis and understand what information may be exposed.";
+
+    }
+}
+</script>
+
+</body>
+</html>

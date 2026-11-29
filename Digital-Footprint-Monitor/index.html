@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Footprint Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🔐 Digital Footprint Monitor</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="scanner.html">Privacy Scanner</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+
+        <div class="hero-text">
+            <p class="tag">AI-POWERED PRIVACY TOOL</p>
+
+            <h1>
+                Know What You Share.<br>
+                <span>Protect What Matters.</span>
+            </h1>
+
+            <p>
+                Analyze your digital information and understand
+                potential privacy risks in simple language.
+            </p>
+
+            <a href="scanner.html" class="button">
+                Start Privacy Scan →
+            </a>
+        </div>
+
+        <div class="hero-card">
+            <div class="shield">🛡️</div>
+            <h2>Your Privacy Matters</h2>
+            <p>
+                Discover sensitive information and learn
+                how to protect your digital footprint.
+            </p>
+
+            <div class="mini-score">
+                <span>Privacy Score</span>
+                <strong>--/100</strong>
+            </div>
+        </div>
+
+    </main>
+
+    <section class="features">
+
+        <h2>What Can We Check?</h2>
+
+        <div class="feature-container">
+
+            <div class="feature">
+                <div>📧</div>
+                <h3>Personal Information</h3>
+                <p>Identify information such as email and phone numbers.</p>
+            </div>
+
+            <div class="feature">
+                <div>⚠️</div>
+                <h3>Privacy Risks</h3>
+                <p>Find information that may increase your privacy exposure.</p>
+            </div>
+
+            <div class="feature">
+                <div>💡</div>
+                <h3>Smart Suggestions</h3>
+                <p>Get simple recommendations for improving privacy.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Digital Footprint Monitor © 2026</p>
+    </footer>
+
+    <script>
+let hindiMode = false;
+
+function toggleLanguage() {
+
+    hindiMode = !hindiMode;
+
+    const button = document.querySelector(".language-btn");
+
+    if (hindiMode) {
+        button.textContent = "English";
+
+        document.querySelector(".tag").textContent =
+            "AI-POWERED PRIVACY TOOL";
+
+        document.querySelector("h1").innerHTML =
+            "जानें आप क्या Share करते हैं।<br><span>जो जरूरी है उसे Protect करें।</span>";
+
+        document.querySelector(".hero-text p:not(.tag)").textContent =
+            "अपनी digital information को analyze करें और privacy risks को आसान भाषा में समझें।";
+
+        document.querySelector(".button").textContent =
+            "Privacy Scan शुरू करें →";
+
+        document.querySelector(".hero-card h2").textContent =
+            "आपकी Privacy जरूरी है";
+
+    } else {
+        button.textContent = "हिंदी";
+
+        document.querySelector(".tag").textContent =
+            "AI-POWERED PRIVACY TOOL";
+
+        document.querySelector("h1").innerHTML =
+            "Know What You Share.<br><span>Protect What Matters.</span>";
+
+        document.querySelector(".hero-text p:not(.tag)").textContent =
+            "Analyze your digital information and understand potential privacy risks in simple language.";
+
+        document.querySelector(".button").textContent =
+            "Start Privacy Scan →";
+
+        document.querySelector(".hero-card h2").textContent =
+            "Your Privacy Matters";
+    }
+}
+</script>
+</body>
+</html>

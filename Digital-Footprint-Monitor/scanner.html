@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Privacy Scanner - Digital Footprint Monitor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🔐 Digital Footprint Monitor</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="scanner.html">Privacy Scanner</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main class="scanner-page">
+
+    <section class="scanner-header">
+        <p class="tag">AI-POWERED PRIVACY TOOL</p>
+
+        <h1>Privacy Risk Scanner</h1>
+
+        <p>
+            Enter sample text to check what personal information
+            may be exposed online.
+        </p>
+    </section>
+
+
+    <section class="scanner-box">
+
+        <h2>🔍 Analyze Your Digital Footprint</h2>
+
+        <p>
+            Enter a sample message, profile description, or public text below.
+        </p>
+
+        <textarea
+            id="userText"
+            placeholder="Example: My name is Rahul. My email is rahul@example.com and my phone number is 9876543210."
+        ></textarea>
+
+        <button class="button" onclick="analyzePrivacy()">
+            Analyze Privacy
+        </button>
+
+    </section>
+
+
+    <!-- Profile Picture Privacy Check -->
+
+<section class="scanner-box">
+
+    <h2>🖼️ Profile Picture Privacy Check</h2>
+
+    <p>
+        Select a profile picture to check for possible privacy concerns.
+    </p>
+
+    <input
+        type="file"
+        id="profileImage"
+        accept="image/*"
+    >
+
+    <div id="imagePreview"></div>
+
+    <button class="button" onclick="checkProfilePicture()">
+        Check Profile Picture
+    </button>
+
+    <div id="imageResult"></div>
+
+</section>
+    <section id="result" class="result-box">
+
+        <h2>📊 Privacy Analysis</h2>
+
+        <div class="score">
+            <span>Privacy Risk Score</span>
+            <strong id="score">0/100</strong>
+        </div>
+            <div class="risk-bar">
+    <div id="riskProgress"></div>
+        </div>
+        <div class="risk-level">
+    <span>Risk Level</span>
+    <strong id="riskLevel">Not analyzed</strong>
+</div>
+
+        <div class="risk">
+            <h3>⚠️ Detected Information</h3>
+            <ul id="detected">
+                <li>No analysis performed yet.</li>
+            </ul>
+        </div>
+
+        <div class="suggestions">
+            <h3>💡 Smart Suggestions</h3>
+            <ul id="suggestions">
+                <li>Enter some text and click Analyze Privacy.</li>
+            </ul>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>Digital Footprint Monitor © 2026</p>
+</footer>
+
+
+<script>
+
+function analyzePrivacy() {
+
+    const text = document.getElementById("userText").value;
+
+    let score = 0;
+    let riskLevel = "";
+    let detected = [];
+    let suggestions =[];
+    if (text.trim() === "") {
+        alert("Please enter some text first.");
+        return;
+    }
+
+
+    // Email detection
+    const emailPattern =
+        /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+
+    if (emailPattern.test(text)) {
+        score += 30;
+        detected.push("Email address");
+        suggestions.push("Avoid sharing your personal email publicly.");
+    }
+
+
+    // Phone number detection
+    const phonePattern =
+        /\b\d{10}\b/;
+
+    if (phonePattern.test(text)) {
+        score += 30;
+        detected.push("Phone number");
+        suggestions.push("Avoid posting your phone number on public platforms.");
+    }
+
+
+    // Address related words
+    const addressWords =
+        /\b(address|street|road|house|city|pincode|pin code)\b/i;
+
+    if (addressWords.test(text)) {
+        score += 20;
+        detected.push("Possible location/address information");
+        suggestions.push("Avoid sharing your home address or exact location.");
+    }
+
+
+    // Social media detection
+    const socialWords =
+        /\b(instagram|facebook|twitter|snapchat|linkedin)\b/i;
+
+    if (socialWords.test(text)) {
+        score += 10;
+        detected.push("Social media information");
+        suggestions.push("Review your social media privacy settings.");
+    }
+
+
+    // Password related words
+    const passwordWords =
+        /\b(password|passcode|otp|pin)\b/i;
+
+    if (passwordWords.test(text)) {
+        score += 40;
+        detected.push("Sensitive security information");
+        suggestions.push("Never share passwords, OTPs, or PINs.");
+    }
+
+
+    if (score > 100) {
+        score = 100;
+    }
+
+    // If nothing is detected
+    if (detected.length === 0) {
+        detected.push("No obvious personal information detected.");
+        suggestions.push("Continue avoiding unnecessary personal information online.");
+    }
+
+
+    // Display score
+    document.getElementById("score").textContent =
+        score + "/100";
+        if (score < 30) {
+    riskLevel = "Low Risk";
+} else if (score < 70) {
+    riskLevel = "Medium Risk";
+} else {
+    riskLevel = "High Risk";
+}
+        document.getElementById("riskProgress").style.width =
+    score + "%";
+document.getElementById("riskLevel").textContent =
+    riskLevel;
+
+// Save scan result
+localStorage.setItem("privacyScore", score);
+localStorage.setItem("detectedInfo", JSON.stringify(detected));
+localStorage.setItem("privacySuggestions", JSON.stringify(suggestions));
+    // Display detected information
+    const detectedList =
+        document.getElementById("detected");
+
+    detectedList.innerHTML = "";
+
+    detected.forEach(function(item) {
+
+        const li = document.createElement("li");
+
+        li.textContent = item;
+
+        detectedList.appendChild(li);
+
+    });
+
+
+    // Display suggestions
+    const suggestionList =
+        document.getElementById("suggestions");
+
+    suggestionList.innerHTML = "";
+
+    suggestions.forEach(function(item) {
+
+        const li = document.createElement("li");
+
+        li.textContent = item;
+
+        suggestionList.appendChild(li);
+
+    });
+
+}
+// Save text automatically
+const textBox = document.querySelector("textarea");
+
+textBox.addEventListener("input", function () {
+    localStorage.setItem("privacyText", textBox.value);
+});
+
+// Load saved text when page opens
+window.addEventListener("load", function () {
+    const savedText = localStorage.getItem("privacyText");
+
+    if (savedText) {
+        textBox.value = savedText;
+    }
+});
+function checkProfilePicture() {
+
+    const image = document.getElementById("profileImage").files[0];
+    localStorage.setItem("profilepictureChecked","true");
+    const result = document.getElementById("imageResult");
+    const preview = document.getElementById("imagePreview");
+
+    if (!image) {
+        alert("Please select a profile picture first.");
+        return;
+    }
+
+    // Image preview
+    const imageURL = URL.createObjectURL(image);
+
+    preview.innerHTML = `
+        <img src="${imageURL}"
+             style="max-width:220px; margin:20px 0; border-radius:15px;">
+    `;
+
+    // Demo privacy analysis
+    result.innerHTML = `
+        <div class="dashboard-card">
+            <h3>🛡️ Profile Picture Privacy Check</h3>
+
+            <p><strong>Potential Privacy Risk: Medium</strong></p>
+
+            <ul>
+                <li>⚠️ Profile pictures can reveal your identity.</li>
+                <li>⚠️ Background may reveal location or surroundings.</li>
+                <li>⚠️ Avoid using images containing documents or personal details.</li>
+            </ul>
+
+            <p>
+                💡 Tip: Use a privacy-safe image and avoid visible
+                addresses, IDs, school details or other sensitive information.
+            </p>
+        </div>
+    `;
+}
+let scannerHindi = false;
+
+function toggleScannerLanguage() {
+
+    scannerHindi = !scannerHindi;
+
+    const button = document.querySelector(".language-btn");
+
+    if (scannerHindi) {
+
+        button.textContent = "English";
+
+        document.querySelector(".scanner-header h1").textContent =
+            "प्राइवेसी रिस्क स्कैनर";
+
+        document.querySelector(".scanner-header p:last-child").textContent =
+            "अपनी जानकारी डालें और संभावित प्राइवेसी रिस्क को समझें।";
+
+        document.querySelector(".scanner-box h2").textContent =
+            "🔍 अपनी डिजिटल जानकारी जांचें";
+
+        document.querySelector(".risk h3").textContent =
+            "⚠️ मिली हुई जानकारी";
+
+        document.querySelector(".suggestions h3").textContent =
+            "💡 सुरक्षा सुझाव";
+
+    } else {
+
+        button.textContent = "हिंदी";
+
+        document.querySelector(".scanner-header h1").textContent =
+            "Privacy Risk Scanner";
+
+        document.querySelector(".scanner-header p:last-child").textContent =
+            "Enter your information and understand potential privacy risks.";
+
+        document.querySelector(".scanner-box h2").textContent =
+            "🔍 Analyze Your Digital Footprint";
+
+        document.querySelector(".risk h3").textContent =
+            "⚠️ Detected Information";
+
+        document.querySelector(".suggestions h3").textContent =
+            "💡 Smart Suggestions";
+    }
+}
+</script>
+
+</body>
+</html>
